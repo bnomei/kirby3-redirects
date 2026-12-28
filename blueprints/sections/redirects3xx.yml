@@ -16,7 +16,14 @@ fields:
         label:
           en: "New"
           de: "Neu"
-        type: text
+        # link field: pick a page or file in the panel (stored as page://uuid / file://uuid),
+        # enter an external URL, or use "custom" for plain paths and regex targets like /blog/$1
+        type: link
+        options:
+          - page
+          - file
+          - url
+          - custom
       code:
         label:
           en: "Status Code"
