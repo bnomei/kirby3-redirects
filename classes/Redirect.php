@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Bnomei;
 
+use Kirby\Cms\File;
+use Kirby\Cms\Page;
 use Kirby\Toolkit\V;
+use Kirby\Uuid\Uuid;
 
 class Redirect
 {
@@ -109,6 +112,13 @@ class Redirect
 
     public static function url(string $url): string
     {
+        // Resolve Kirby UUIDs stored by the link field (page:// and file://)
+        if (str_starts_with($url, 'page://') || str_starts_with($url, 'file://')) {
+            $model = Uuid::from($url)?->model();
+
+            return $model instanceof Page || $model instanceof File ? $model->url() : '/';
+        }
+
         $id = '/'.trim($url, '/');
         $page = page($id);
         if ($page) {

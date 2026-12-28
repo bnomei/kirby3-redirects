@@ -1,0 +1,38 @@
+type: group
+fields:
+  redirects:
+    type: structure
+    translate: false
+    fields:
+      fromuri:
+        label:
+          en: "Old"
+          de: "Alt"
+        type: text
+        required: true
+      touri:
+        label:
+          en: "New"
+          de: "Neu"
+        # link field: pick a page or file in the panel (stored as page://uuid / file://uuid),
+        # enter an external URL, or use "custom" for plain paths and regex targets like /blog/$1
+        type: link
+        options:
+          - page
+          - file
+          - url
+          - custom
+      code:
+        label:
+          en: "Status Code"
+          de: "Status Code"
+        default: '_301'
+        type: select
+        options:
+          '_300': '300: Multiple Choices'
+          '_301': '301: Moved Permanently'
+          '_302': '302: Found'
+          '_303': '303: See Other'
+          '_304': '304: Not Modified'
+          '_307': '307: Temporary Redirect'
+          '_308': '308: Permanent Redirect'

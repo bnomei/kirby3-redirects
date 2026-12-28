@@ -44,6 +44,18 @@ sections:
 `extends: plugin-redirects` instead.
 
 > [!TIP]
+> Kirby 6 field-based blueprints: Kirby 6 only supports sections in compatibility mode. In a blueprint that uses
+> `fields:` instead of `sections:`, extend the field group `fields/plugin-redirects3xx`. The `fields/` prefix is
+> required; without it Kirby tries to load the section and shows `Invalid field type ("fields")`.
+>
+> ```yaml
+> fields:
+>     # ...other fields
+>     redirects:
+>         extends: fields/plugin-redirects3xx
+> ```
+
+> [!TIP]
 > Instead of using the site blueprint you can also use the `redirects` section in any pages blueprint as long as you
 > adjust the `bnomei.redirects.map` option accordingly so the plugin knows where to find the redirects.
 
@@ -58,6 +70,18 @@ In the Structure Field within the Panel add a Request-URIs `fromuri`, set a Resp
 | `projects\/.*\.html`                       | `projects/changed-slug` | `301` |
 | `some/broken-link`                         | `https://exter.nal`     | `301` |
 | `blog\/(?P<year>\d{4})_(?P<slug>.*)\.html` | `blog/$year/$slug`      | `301` |
+| `old-about-page`                           | `page://a1b2c3d4e5f6`   | `301` |
+
+### Picking pages and files as targets
+
+In the `plugin-redirects3xx` section and the `fields/plugin-redirects3xx` field group the `touri` field is a Kirby `link` field. You can
+
+- **pick a page or file** in the Panel. The link field stores its UUID (`page://…` or `file://…`). The plugin resolves the UUID to the current URL of the page or file at request time, so the redirect still works after the target is moved or renamed. If the target has been deleted, the request is redirected to `/`.
+- enter an **external URL** (`https://exter.nal`) with the URL option.
+- use the **custom** option for plain paths and regex placeholders like `blog/$year/$slug`. Existing text entries are shown as custom values and keep working unchanged.
+
+> [!NOTE]
+> Resolving `page://` and `file://` targets requires UUIDs to be enabled (the Kirby default).
 
 ## Exact redirects
 

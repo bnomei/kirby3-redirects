@@ -110,6 +110,7 @@ Kirby::plugin('bnomei/redirects', [
         // 'plugin-redirects' => __DIR__ . '/blueprints/sections/redirects.yml',
         'plugin-redirects' => require_once __DIR__.'/blueprints/sections/redirects.php',
         'plugin-redirects3xx' => __DIR__.'/blueprints/sections/redirects3xx.yml',
+        'fields/plugin-redirects3xx' => __DIR__.'/blueprints/fields/redirects3xx.yml',
     ],
     'hooks' => [
         'route:after' => function (Route $route, string $path, string $method, $result, bool $final) {
